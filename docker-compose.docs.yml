@@ -1,0 +1,17 @@
+services:
+  docs:
+    image: extra_dry_martini_local_docs
+    container_name: extra_dry_martini_local_docs
+    build:
+      context: .
+      dockerfile: ./compose/local/docs/Dockerfile
+    env_file:
+      - ./.envs/.local/.django
+    volumes:
+      - /app/.venv
+      - ./docs:/docs:z
+      - ./config:/app/config:z
+      - ./extra_dry_martini:/app/extra_dry_martini:z
+    ports:
+      - '9000:9000'
+    command: /start-docs

@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=extra_dry_martini
+POSTGRES_USER=VvtdSwsfXewrZGrAEhshxaUdkVDfQHjQ
+POSTGRES_PASSWORD=3gmpFQJEswi64EWnAuWbbnJ10Jw7uKTsMeDRi8dCWT2Tisc2lOzTYSgBOBy2lpMB
