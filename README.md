@@ -11,6 +11,71 @@ License: MIT
 
 Moved to [settings](https://cookiecutter-django.readthedocs.io/en/latest/1-getting-started/settings.html).
 
+## Local Setup
+
+### Prerequisites
+
+- Python `3.13`
+- [`uv`](https://docs.astral.sh/uv/)
+- PostgreSQL running locally
+
+### 1. Install dependencies
+
+```bash
+uv sync --locked
+```
+
+### 2. Create a local environment file
+
+This project only reads values from `.env` when `DJANGO_READ_DOT_ENV_FILE=True` is set. Create a `.env` file in the repository root with at least the below. Or alternatively, configure the .zshrc file in your home directory to contain these values.
+
+```dotenv
+DJANGO_READ_DOT_ENV_FILE=True
+DJANGO_SETTINGS_MODULE=config.settings.local
+DJANGO_DEBUG=True
+MARTINI_DATABASE_URL=postgres://postgres@127.0.0.1:5432/martini 
+```
+
+`MARTINI_DATABASE_URL` is the database setting used by [`config/settings/base.py`](/Users/bp/repos/drf-basic-auth/config/settings/base.py). If you want to use a different database name, change the value in `.env` to match. 
+
+Examples:
+
+```dotenv
+MARTINI_DATABASE_URL=postgres://postgres@127.0.0.1:5432/helloworld 
+```
+
+### 3. Create the PostgreSQL database
+
+Create a local Postgres database with the same name used in `MARTINI_DATABASE_URL`.
+
+If you are using the default value from above:
+
+```bash
+createdb extra_dry_martini
+```
+
+If you changed the database name, create that database instead.
+
+### 4. Run migrations
+
+```bash
+uv run python manage.py migrate
+```
+
+### 5. Create a superuser
+
+```bash
+uv run python manage.py createsuperuser
+```
+
+### 6. Start the development server
+
+```bash
+uv run python manage.py runserver
+```
+
+The app will be available at [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
 ## Basic Commands
 
 ### Setting Up Your Users
